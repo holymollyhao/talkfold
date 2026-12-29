@@ -1,0 +1,43 @@
+# TalkFold Custom Target Template
+# Usage:
+#   talkfold predict prompts/custom_example.yaml --backbone boltz2 --backend codex --out-dir runs/custom_demo
+#
+# Swap chains (single-chain protein, multi-chain complex, protein + ligand/DNA/RNA/ion),
+# edit `prompt` freely, and optionally attach anonymized reference pose CIFs.
+
+target_id: custom_kinase_ligand_example
+prompt: >
+  Adopt the DFG-out inactive conformation with the activation loop folded away
+  from the catalytic cleft while keeping the small-molecule ligand seated inside
+  the ATP-binding pocket and preserving the core beta-sheet fold.
+
+# Optional extra sentence appended when reference poses are provided.
+# Use `{listed}` and `{n}` placeholders if desired.
+reference_note: >
+  For example, {listed} provide {n} reference pose(s) illustrating the requested state.
+
+# Optional reference CIF files (sanitized & SE(3)-randomized automatically).
+references: []
+#  - path/to/reference_pose_1.cif
+
+chains:
+  - chain_id: A
+    entity_type: protein
+    sequence: "MKTLILVVAVLGIVQAAGDQALVQKLEDRLKAAGFSEVDVKDVIGQGAYGVVYAARDKKTGQLVAIKKIR"
+    # Optional MSA path (.a3m or .a3m.gz). Omit for single-sequence / backbone default.
+    # msa_path: path/to/chain_A.a3m.gz
+
+  # Uncomment for a multi-chain protein partner:
+  # - chain_id: B
+  #   entity_type: protein
+  #   sequence: "GPLGSQEVQLVESGGGLVQPGGSLRLSCAASGFTFSSYAMSWVRQAPGKGLEWVSAISGSGGSTYYADSVKGRFTIS"
+  #   msa_path: path/to/chain_B.a3m.gz
+
+  # Uncomment for a small-molecule ligand (provide `smiles` OR `ccd`):
+  # - chain_id: L
+  #   entity_type: ligand
+  #   smiles: "Cc1ccc(cc1Nc2nccc(n2)c3cccnc3)NC(=O)c4ccc(cc4)CN5CCN(CC5)C"
+  #   # ccd: "ATP"
+
+metadata:
+  notes: "Example starter template; replace sequence(s), prompt, and optional references."

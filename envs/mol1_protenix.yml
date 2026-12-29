@@ -1,0 +1,23 @@
+name: talkfold-mol1-protenix
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy>=1.24
+  - scipy>=1.10
+  - biotite>=0.40
+  - pyyaml>=6.0
+  - pytest>=7.4
+  - pip:
+      - torch>=2.2
+      - pillow>=10.0
+      - gemmi>=0.6
+      - biopython>=1.81
+      - ml-collections>=0.1.1
+      - einops>=0.7
+      - optree>=0.11
+      - dm-tree>=0.1.8
+      - tqdm>=4.66
+      # Upstream co-folding packages (install from their official sources):
+      # - mol (Mol-1) or protenix (Protenix-v2)

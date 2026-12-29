@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "talkfold"
+version = "1.0.0"
+description = "TalkFold: natural-language, training-free test-time distogram steering for frozen protein co-folding models."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "biotite>=0.40",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+structure = [
+    "torch>=2.2",
+    "pillow>=10.0",
+]
+boltz2 = [
+    "torch>=2.2",
+    "boltz>=2.0",
+]
+api = [
+    "openai>=1.50",
+    "google-genai>=1.0",
+    "anthropic>=0.40",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[project.scripts]
+talkfold = "talkfold.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["talkfold*"]
+
+# Note: Packaged benchmark data lives at repository root `data/gpcr/`
+# (available directly in editable installs / checkouts; set `TALKFOLD_GPCR_DATA_DIR`
+# if installing a standalone wheel outside the repository checkout).
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

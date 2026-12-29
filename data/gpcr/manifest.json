@@ -1,0 +1,3015 @@
+{
+  "benchmark": "confornets_gpcr_v1",
+  "description": "Self-contained ConforNets GPCR conformational state-switching benchmark (50 excl_centroid evaluation receptors + 1 family centroid ax2_gpcr_044) with template-free ColabFold MSAs (gzip-compressed), anonymized 1/3/5-shot active-state reference poses, state-only instructions, and host-only ground-truth reference CIFs.",
+  "prompt_version": "5_statename",
+  "prompt_files": {
+    "active": "prompts/gpcr_active.txt",
+    "inactive": "prompts/gpcr_inactive.txt"
+  },
+  "prompts_by_state": {
+    "active": "Adopt the active GPCR conformation.",
+    "inactive": "Adopt the inactive GPCR conformation."
+  },
+  "reference_note_template": "For example, {listed} provide {n} active-state reference pose(s) of other GPCRs from the same family.",
+  "shot_sets": {
+    "0": [],
+    "1": [
+      "example_01"
+    ],
+    "3": [
+      "example_01",
+      "example_02",
+      "example_03"
+    ],
+    "5": [
+      "example_01",
+      "example_02",
+      "example_03",
+      "example_04",
+      "example_05"
+    ]
+  },
+  "centroid_target_id": "ax2_gpcr_044",
+  "counts": {
+    "total_targets": 51,
+    "excl_centroid": 50,
+    "class_a_excl_centroid": 45,
+    "non_class_a_excl_centroid": 5,
+    "excl_oprk_overlap": 45,
+    "exemplars": 5
+  },
+  "oprk_overlap_targets": [
+    "CXCR3",
+    "HRH2",
+    "NTR1",
+    "OPRM",
+    "SSR2"
+  ],
+  "non_class_a_targets": [
+    "AGRE5",
+    "CALRL",
+    "FZD7",
+    "GLP1R",
+    "SMO"
+  ],
+  "default_repro_subset_10": [
+    "ax2_gpcr_002",
+    "ax2_gpcr_019",
+    "ax2_gpcr_005",
+    "ax2_gpcr_007",
+    "ax2_gpcr_010",
+    "ax2_gpcr_017",
+    "ax2_gpcr_022",
+    "ax2_gpcr_027",
+    "ax2_gpcr_028",
+    "ax2_gpcr_031"
+  ],
+  "default_repro_subset_10_rationale": "Deterministic stratified 10-target subset drawn from excl_centroid GPCRs with zero OPRK centroid overlap: 8 diverse Class A receptors (OXYR, 5HT2A, AA2AR, ADRB2, CCR5, CXCR4, DRD2 [399 aa], EDNRB) spanning peptide/amine/purine/chemokine subfamilies and lengths 276-399 aa, plus 2 non-Class-A Class B1 receptors (GLP1R, CALRL).",
+  "exemplars_manifest_relpath": "exemplars/exemplars_manifest.json",
+  "exemplars": [
+    {
+      "shot_index": 1,
+      "example_id": "example_01",
+      "cif_relpath": "exemplars/example_01.cif",
+      "sha256": "44b35ad2b9103edde20ed12b97a2888b9c5ce3771b35b04ee0a756f286abcc7a",
+      "n_residues": 271
+    },
+    {
+      "shot_index": 2,
+      "example_id": "example_02",
+      "cif_relpath": "exemplars/example_02.cif",
+      "sha256": "cce5eadb84208deffebee0daa6acd7df1e6d656fb789375ef81bf5d6c7639ba6",
+      "n_residues": 259
+    },
+    {
+      "shot_index": 3,
+      "example_id": "example_03",
+      "cif_relpath": "exemplars/example_03.cif",
+      "sha256": "80dd94341349ab4fe672b7c7a49c2b57dee0482329aac609b7e3c3f862ad77d8",
+      "n_residues": 283
+    },
+    {
+      "shot_index": 4,
+      "example_id": "example_04",
+      "cif_relpath": "exemplars/example_04.cif",
+      "sha256": "e9636619843b232513a0e52975715b385f5cc884910aa7691eec902d10ab211f",
+      "n_residues": 281
+    },
+    {
+      "shot_index": 5,
+      "example_id": "example_05",
+      "cif_relpath": "exemplars/example_05.cif",
+      "sha256": "ea5dd2360f4284c529014ff0eab2364093cbc3389e0cc50010602dfa7d1cdbbb",
+      "n_residues": 265
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "ax2_gpcr_001",
+      "family": "gpcr",
+      "test_case": "AGRE5",
+      "chain_id": "A",
+      "sequence": "DVEDWKLTLITRVGLALSLFCLLLCILTFLLVRPIQGSRTTIHLHLCICLFVGSTIFLAGIENEGGQVGLRCRLVAGLLHYCFLAAFCWMSLEGLELYFLVVRVFQGQGLSTRWLCLIGYGVPLLIVGVSAAIYSKGYGRPRYCWLDFEQGFLWSFLGPVTFIILCNAVIFVTTVWKLTQKFSEINPDMKKLKKARALTITAIAQLFLLGCTWVFGLFIFDDRSLVLTYVFTILNCLQGAFLYLLHCLL",
+      "length": 249,
+      "msa_relpath": "msas/ax2_gpcr_001.a3m.gz",
+      "msa_sha256": "af34c102b53d5d92959f5b5c93ef7bddbb8498d5afd032cedab724868e22bbb9",
+      "msa_depth": 5203,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8IKL_R",
+      "gt_alt_ref_id": "8IKJ_R",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_001_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_001_inactive.cif",
+      "gt_target_sha256": "c9e5b72555482e8da7816a9ddb2c55b9b42971ca18b335b0170f57d0730cea38",
+      "gt_alt_sha256": "f274a682ce3a8da70a430d8ffb23ec52d0000398e3dce5bee53b7928b35f6d86",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_001_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_001_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          249
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          193,
+          218
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          236
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          180,
+          205
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.207,
+      "is_family_centroid": false,
+      "is_class_a": false,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_002",
+      "family": "gpcr",
+      "test_case": "GLP1R",
+      "chain_id": "A",
+      "sequence": "EEQLLFLYIIYTVGYALSFSALVIASAILLGFRHLHCTRNYIHLNLFASFILRALSVFIKDAALKWMYSTAAQQHQWDGLLSYQDSLSCRLVFLLMQYCVAANYYWLLVEGVYLYTLLAFSVLSEQWIFRLYVSIGWGVPLLFVVPWGIVKYLYEDEGCWTRNSNMNYWLIIRLPILFAIGVNFLIFVRVICIVVSKLKANLMCKTDIKCRLAKSTLTLIPLLGTHEVIFAFVMDEHARGTLRFIKLFTELSFTSFQGLMVAILYCFV",
+      "length": 268,
+      "msa_relpath": "msas/ax2_gpcr_002.a3m.gz",
+      "msa_sha256": "246a46626682de345178ab1f62baf194bbd51f77158ddde64c3a8639607d3b91",
+      "msa_depth": 4188,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7RTB_R",
+      "gt_alt_ref_id": "5VEW_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_002_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_002_inactive.cif",
+      "gt_target_sha256": "f9ef9a943081f1ec16316f8d88d1e77a5646c501c332741229ee7b67c34c975b",
+      "gt_alt_sha256": "a2a057647a0121ba4c288ca0a434555f7523d180a447830ad92b99c7e55f0189",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_002_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_002_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          263
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          203,
+          234
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          243
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          185,
+          216
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.2384,
+      "is_family_centroid": false,
+      "is_class_a": false,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_003",
+      "family": "gpcr",
+      "test_case": "NTR1",
+      "chain_id": "A",
+      "sequence": "IYSKVLVTAIYLALFVVGTVGNSVTAFTLARKKSLQSLQSTVHYHLGSLALSDLLILLLAMPVELYNFIWVHHPWAFGDAGCRGYYFLRDACTYATALNVASLSVERYLAICHPFKAKTLMSRSRTKKFISAIWLASALLAIPMLFTMGLQNRSGDGTHPGGLVCTPIVDTATVKVVIQVNTFMSFLFPMLVISILNTVIANKLTVMVHQAAEQGRVCTVGTHNGLEHSTFNMTIEPGRVQALRHGVLVLRAVVIAFVVCWLPYHVRRLMFCYISDEQWTTFLFDFYHYFYMLTNALFYVSSAINPILYNLV",
+      "length": 312,
+      "msa_relpath": "msas/ax2_gpcr_003.a3m.gz",
+      "msa_sha256": "9073ac82583a73dc94281736c85d7e14f36c2ea3f85ddebb600f4fe4b57e1ed4",
+      "msa_depth": 3599,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8FN1_A",
+      "gt_alt_ref_id": "7UL2_R",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_003_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_003_inactive.cif",
+      "gt_target_sha256": "d86cf624751f3ec6e85faec25e9a11cf162992b4cb59488af47ea9f8cf335c73",
+      "gt_alt_sha256": "e60d248fb534a0b2eb9ba51b54e9df142b6ca26fb0781eda1448ed9e17f4dbb1",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_003_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_003_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          269
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          198,
+          232
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          258
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          187,
+          223
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3772,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": true,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_004",
+      "family": "gpcr",
+      "test_case": "OPRM",
+      "chain_id": "A",
+      "sequence": "MVTAITIMALYSIVCVVGLFGNFLVMYVIVRYTKMKTATNIYIFNLALADALATSTLPFQSVNYLMGTWPFGNILCKIVISIDYYNMFTSIFTLCTMSVDRYIAVCHPVKALDFRTPRNAKIVNVCNWILSSAIGLPVMFMATTKYRQGSIDCTLTFSHPTWYWENLLKICVFIFAFIMPVLIITVCYGLMILRLKSVRMLSGSKEKDRNLRRITRMVLVVVAVFIVCWTPIHIYVIIKALITIPETTFQTVSWHFCIALGYTNSCLNPVLYAFL",
+      "length": 275,
+      "msa_relpath": "msas/ax2_gpcr_004.a3m.gz",
+      "msa_sha256": "c5d170eef2121dbabe9e7cf18eb91033c7131266df7e5c95bd64d6cdc9cb3d33",
+      "msa_depth": 5278,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8E0G_A",
+      "gt_alt_ref_id": "7UL4_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_004_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_004_inactive.cif",
+      "gt_target_sha256": "da0f84196a4c618124131e5ad6e957ead1eac6f576bfbe65d28c212e765270ef",
+      "gt_alt_sha256": "1a1c4cea8e6dc1e97177bf518ff4dbee41dbdafb882655996b0ea7d5343b4cfa",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_004_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_004_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          275
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          203,
+          242
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          268
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          196,
+          235
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.4186,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": true,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_005",
+      "family": "gpcr",
+      "test_case": "OXYR",
+      "chain_id": "A",
+      "sequence": "NEALARVEVAVLCLILLLALSGNACVLLALRTTRQKHSRLFFFMKHLSIADLVVAVFQVLPQLLWDITFRFYGPDLLCRLVKYLQVVGMFASTYLLLLMSLDRCLAICQPLRSLRRRTDRLAVLATWLGCLVASAPQVHIFSLREVADGVFDCWAVFIQPWGPKAYITWITLAVYIVPVIVLAACYGLISFKIWQNLRLKTAAAAAAEAPEGAAAGDGGRVALARVSSVKLISKAKIRTVKMTFIIVLAFIVCWTPFFFVQMWSVWDANAPKEASAFIIVMLLASLNSCCNPWIYMLF",
+      "length": 298,
+      "msa_relpath": "msas/ax2_gpcr_005.a3m.gz",
+      "msa_sha256": "b35fe70a3626ab539f65e2b5d97b14c88511eb2baada5c23ebe103a5d8d19e63",
+      "msa_depth": 4849,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7RYC_O",
+      "gt_alt_ref_id": "6TPK_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_005_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_005_inactive.cif",
+      "gt_target_sha256": "faa67fc72ea42531c7a05ae6c03cc8815c00f9638308f36433162df0a13d03d9",
+      "gt_alt_sha256": "2cb305e9caee536d167c022bc17cd70bab615d3f4a32a38e97d267cb3a41a5b2",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_005_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_005_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          268
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          201,
+          236
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          259
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          191,
+          227
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3776,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_006",
+      "family": "gpcr",
+      "test_case": "5HT1B",
+      "chain_id": "A",
+      "sequence": "SLPWKVLLVMLLALITLATTLSNAFVIATVYRTRKLHTPANYLIASLAVTDLLVSILVMPISTMYTVTGRWTLGQVVCDFWLSSDITCCTASILHLCVIALDRYWAITDAVEYSAKRTPKRAAVMIALVWVFSISISLPPFFWRQAKAEEEVSECVVNTDHILYTVYSTVGAFYFPTLLLIALYGRIYVEARSRILKQTPNRTGKRLTRAQLITDSPGSTSSVTSINSRVPDVPSESGSPVYVNQVKVRVSDALLEKKKLMAARERKATKTLGIILGAFIVCWLPFFIISLVMPICKDACWFHLAIFDFFTWLGYLNSLINPIIYTMS",
+      "length": 328,
+      "msa_relpath": "msas/ax2_gpcr_006.a3m.gz",
+      "msa_sha256": "d30e50a8b04d2a713069636ccee81ac808a2dbc063eda87aede4075d9bae9d69",
+      "msa_depth": 11659,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "6G79_S",
+      "gt_alt_ref_id": "5V54_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_006_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_006_inactive.cif",
+      "gt_target_sha256": "725e9ad1dae879cc6847145f006c4bb21497797745e45edb15177bff595d2161",
+      "gt_alt_sha256": "ef953ea294c0d5229e6c45c6dcbaff950f3275a26631b3353478e6930dd0c72d",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_006_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_006_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          249
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          186,
+          221
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          252
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          190,
+          226
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3816,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_007",
+      "family": "gpcr",
+      "test_case": "5HT2A",
+      "chain_id": "A",
+      "sequence": "LHLQEKNWSALLTAVVIILTIAGNILVIMAVSLEKKLQNATNYFLMSLAIADMLLGFLVMPVSMLTILYGYRWPLPSKLCAVWIYLDVLFSTASIMHLCAISLDRYVAIQNPIHHSRFNSRTKAFLKIIAVWTISVGISMPIPVFGLQDDSKVFKEGSCLLADDNFVLIGSFVSFFIPLTIMVITYFLTIKSLQKEATLCVSDLGTRAKLASFSFLPQSSLSSEKLFQRSIHREPGSYTGRRTMQSISNEQKACKVLGIVFFLFVVMWCPFFITNIMAVICKESCNEDVIGALLNVFVWIGYLSSAVNPLVYTLF",
+      "length": 315,
+      "msa_relpath": "msas/ax2_gpcr_007.a3m.gz",
+      "msa_sha256": "b3b89d9e8e3bc0a2fd849850005b7123f1c754f5ccea59468600569faf84718e",
+      "msa_depth": 10930,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8UWL_A",
+      "gt_alt_ref_id": "7WC7_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_007_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_007_inactive.cif",
+      "gt_target_sha256": "8a9515eec3cca2ea29ed416dc029e0ac3597fdbd4a4e0796915fb6392a7c043d",
+      "gt_alt_sha256": "33f05e7d6a7a4e67c9ac20afd0d72430ee56cc56d90e1d0ddc5fe9cd67f95561",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_007_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_007_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          262
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          190,
+          228
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          259
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          188,
+          225
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3973,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_008",
+      "family": "gpcr",
+      "test_case": "5HT2C",
+      "chain_id": "A",
+      "sequence": "NWPALSIVIIIIMTIGGNILVIMAVSMEKKLHNATNYFLMSLAIADMLVGLLVMPLSLLAILYDYVWPLPRYLCPVWISLDVLFSTASIMHLCAISLDRYVAIRNPIEHSRFNSRTKAIMKIAIVWAISIGVSVPIPVIGLRDEEKVFVNNTTCVLNDPNFVLIGSFVAFFIPLTIMVITYCLTIYVLRRQALMLLHGHTEEPPGLSLDFLKCCKRNTAEEENSANPNQDQNARRRKKKERRPRGTMQAINNERKASKVLGIVFFVFLIMWCPFFITNILSVLCEKSCNQKLMEKLLNVFVWIGYVCSGINPLVYTLF",
+      "length": 318,
+      "msa_relpath": "msas/ax2_gpcr_008.a3m.gz",
+      "msa_sha256": "01632299d5597df9704e30f94892b117449a97b0bc08bfa4c27bcd540ece423c",
+      "msa_depth": 11019,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8DPF_A",
+      "gt_alt_ref_id": "6BQH_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_008_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_008_inactive.cif",
+      "gt_target_sha256": "33659ef3c019f7723d1f50f4d86dde9bd9524bbec4daf2781eaf99b3710ea825",
+      "gt_alt_sha256": "dde2c2dbc8dd0f6a121840c227c25a08768e509f232da6c934ad62a41a188f70",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_008_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_008_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          252
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          182,
+          220
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          263
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          192,
+          229
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3944,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_009",
+      "family": "gpcr",
+      "test_case": "AA1R",
+      "chain_id": "A",
+      "sequence": "SAFQAAYIGIEVLIALVSVPGNVLVIWAVKVNQALRDATFCFIVSLAVADVAVGALVIPLAILINIGPQTYFHTCLMVACPVLILTQSSILALLAIAVDRYLRVKIPLRYKMVVTPRRAAVAIAGCWILSFVVGLTPMFGWNNLSAVERAWAANGSMGEPVIKCEFEKVISMEYMVYFNFFVWVLPPLLLMVLIYLEVFYLIRKQLNKKVSASSGDPQKYYGKELKIAKSLALILFLFALSWLPLHILNCITLFCPSCHKPSILTYIAIFLTHGNSAMNPIVYAFR",
+      "length": 286,
+      "msa_relpath": "msas/ax2_gpcr_009.a3m.gz",
+      "msa_sha256": "dea4f2f2489e9447543b50efd07c6840195f25388a462b25ecd5c1163b8aef94",
+      "msa_depth": 9284,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7LD3_R",
+      "gt_alt_ref_id": "5UEN_B",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_009_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_009_inactive.cif",
+      "gt_target_sha256": "ebfa836d27a7b6cee57933a0132fcb4e220fab3a5c487e89c53890a902047a14",
+      "gt_alt_sha256": "bbbade57ec37d94f360fd3cf4167f3c9514050cb225887f498fc33cecd865724",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_009_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_009_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          276
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          208,
+          245
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          270
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          206,
+          239
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3945,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_010",
+      "family": "gpcr",
+      "test_case": "AA2AR",
+      "chain_id": "A",
+      "sequence": "MPIMGSSVYITVELAIAVLAILGNVLVCWAVWLNSNLQNVTNYFVVSLAAADIAVGVLAIPFAITISTGFCAACHGCLFIACFVLVLTQSSIFSLLAIAIDRYIAIRIPLRYNGLVTGTRAKGIIAICWVLSFAIGLTPMLGWNNCGQPKEGKNHSQGCGEGQVACLFEDVVPMNYMVYFNFFACVLVPLLLMLGVYLRIFLAARRQLKQMESQPLPGERARSTLQKEVHAAKSLAIIVGLFALCWLPLHIINCFTFFCPDCSHAPLWLMYLAIVLSHTNSVVNPFIYAYR",
+      "length": 291,
+      "msa_relpath": "msas/ax2_gpcr_010.a3m.gz",
+      "msa_sha256": "bdf29c91c6e3ed832fbe65ecfdfb8ccdba4be212ecce8374a9ca927fd254ba53",
+      "msa_depth": 9823,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "6GDG_A",
+      "gt_alt_ref_id": "5NM4_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_010_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_010_inactive.cif",
+      "gt_target_sha256": "315830073174543ace43b464bb0c43871e5ba57a3033ce4a4fed5e3786326b71",
+      "gt_alt_sha256": "3a731d230ec485130b22ba08d89433ba3de9a78809691c0b220b5704704ebcb7",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_010_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_010_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          256
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          188,
+          224
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          281
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          208,
+          249
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3778,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_011",
+      "family": "gpcr",
+      "test_case": "ACM2",
+      "chain_id": "A",
+      "sequence": "KTFEVVFIVLVAGSLSLVTIIGNILVMVSIKVNRHLQTVNNYFLFSLACADLIIGVFSMNLYTLYTVIGYWPLGPVVCDLWLALDYVVSNASVMNLLIISFDRYFCVTKPLTYPVKRTTKMAGMMIAAAWVLSFILWAPAILFWQFIVGVRTVEDGECYIQFFSNAAVTFGTAIAAFYLPVIIMTVLYWHISRASKSRIKKDKKEPVANQDPVSPSLVQGRIVKPNNNNMPSSDDGLEHNKIQNGKAPRDPVTENCVQGEEKESSNDSTSVSAVASNMRDDEITQDENTVSTSLGHSKDENSKQTCIRIGTKTPKSDSCTPTNTTVEVVGSSGQNGDEKQNIVARKIVKMTKQPAKKKPPPSREKKVTRTILAILLAFIITWAPYNVMVLINTFCAPCIPNTVWTIGYWLCYINSTINPACYALC",
+      "length": 425,
+      "msa_relpath": "msas/ax2_gpcr_011.a3m.gz",
+      "msa_sha256": "cefdac4722f19f385810d382d43238bd7002f2ccebd146a523eda778d21b82c5",
+      "msa_depth": 16126,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7T94_A",
+      "gt_alt_ref_id": "5ZK8_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_011_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_011_inactive.cif",
+      "gt_target_sha256": "9dbe5afb2bd4d83595f056e1dd8f5af8ef36f5204b74bc38e2d41445b0cfdf71",
+      "gt_alt_sha256": "48dbf190c1309476fb968569e865f85b440ca62b1d7f732e4e9618bdf575d0d1",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_011_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_011_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          257
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          196,
+          230
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          257
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          196,
+          227
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.2909,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_012",
+      "family": "gpcr",
+      "test_case": "ACM3",
+      "chain_id": "A",
+      "sequence": "TVWQVVFIAFLTGILALVTIIGNILVIVSFKVNKQLKTVNNYFLLSLACADLIIGVISMNLFTTYIIMNRWALGNLACDLWLAIDYVASNASVMNLLVISFDRYFSITRPLTYRAKRTTKRAGVMIGLAWVISFVLWAPAILFWQYFVGKRTVPPGECFIQFLSEPTITFGTAIAAFYMPVTIMTILYWRIYKETEKRTKELAGLQASGTEAETENFVHPTGSSRSCSSYELQQQSMKRSNRRKYGRCHFWFTTKSWKPSSEQMDQDHSSSDSWNNNDAAASLENSASSDEEDIGSETRAIYSIVLKLPGHSTILNSTKLPSSDNLQVPEEELGMVDLERKADKLQAQKSVDDGGSFPKSFSKLPIQLESAVDTAKTSDVNSSVGKSTATLPLSFKEATLAKRFALKTRSQITKRKRMSLVKEKKAAQTLSAILLAFIITWTPYNIMVLVNTFCDSCIPKTFWNLGYWLCYINSTVNPVCYALC",
+      "length": 484,
+      "msa_relpath": "msas/ax2_gpcr_012.a3m.gz",
+      "msa_sha256": "5e6da55f7c9753ee2f6169725c3560fd5ce78ebcb877c2fef0ec43c8665248b9",
+      "msa_depth": 16322,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8E9Z_A",
+      "gt_alt_ref_id": "4U15_B",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_012_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_012_inactive.cif",
+      "gt_target_sha256": "e32e644ef1212b16c04cdc88890bdaa41e42917229c8a84afcdc2c829df656e8",
+      "gt_alt_sha256": "28db7c317ffc788c8706fe22d219baa67e7d60d41361046c0f3fb223fe82c5d9",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_012_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_012_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          263
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          201,
+          233
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          262
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          197,
+          232
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.2485,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_013",
+      "family": "gpcr",
+      "test_case": "ACM4",
+      "chain_id": "A",
+      "sequence": "RYETVEMVFIATVTGSLSLVTVVGNILVMLSIKVNRQLQTVNNYFLFSLACADLIIGAFSMNLYTVYIIKGYWPLGAVVCDLWLALDYVVSNASVMNLLIISFDRYFCVTKPLTYPARRTTKMAGLMIAAAWVLSFVLWAPAILFWQFVVGKRTVPDNQCFIQFLSNPAVTFGTAIAAFYLPVVIMTVLYIHISLASRSRVHKHRPEGPKEKKAKTLAFLKSPLMKQSVKKPPPGEAAREELRNGKLEEAPPPALPPPPRPVADKDTSNESSSGSATQNTKERPATELSTTEATTPAMPAPPLQPRALNPASRWSKIQIVTKQTGNECVTAIEIVPATPAGMRPAANVARKFASIARNQVRKKRQMAARERKVTRTIFAILLAFILTWTPYNVMVLVNTFCQSCIPDTVWSIGYWLCYVNSTINPACYALC",
+      "length": 431,
+      "msa_relpath": "msas/ax2_gpcr_013.a3m.gz",
+      "msa_sha256": "41d5fb7f4f20b66f87279b225b77c5cb350d6e0dfbc10ff48a4bcc7058b043cc",
+      "msa_depth": 14622,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7TRP_R",
+      "gt_alt_ref_id": "5DSG_B",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_013_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_013_inactive.cif",
+      "gt_target_sha256": "8fc5450dcdf325db7fef769bee560f631c3b50705a5d411fdb0df7130a5ff50c",
+      "gt_alt_sha256": "4266090d88b1bb4ed6792cff1e70bdf09802594824a4f314662c537f4800a634",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_013_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_013_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          259
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          194,
+          229
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          268
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          201,
+          238
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.2852,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_014",
+      "family": "gpcr",
+      "test_case": "ADA1A",
+      "chain_id": "A",
+      "sequence": "PVNISKAILLGVILGGLILFGVLGNILVILSVACHRHLHSVTHYYIVNLAVADLLLTSTVLPFSAIFEVLGYWAFGRVFCNIWAAVDVLCCTASIMGLCIISIDRYIGVSYPLRYPTIVTQRRGLMALLCVWALSLVISIGPLFGWRQPAPEDETICQINEEPGYVLFSALGSFYLPLAIILVMYCRVYVVAKRESRGLKSGLKTDKSDSEQVTLRIHRKNAPAGGSGMASAKTKTHFSVRLLKFSREKKAAKTLGIVVGCFVLCWLPFFLVMPIGSFFPDFKPSETVFKIVFWLGYLNSCINPIIYPCS",
+      "length": 310,
+      "msa_relpath": "msas/ax2_gpcr_014.a3m.gz",
+      "msa_sha256": "03b077b8111054f2475f0cd4e9b68e3c9d9b14bf9132254ac46a3a5def21dfd6",
+      "msa_depth": 12154,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8THK_R",
+      "gt_alt_ref_id": "8HN1_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_014_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_014_inactive.cif",
+      "gt_target_sha256": "68dc7ab6dbb3539d9179e5f1576050474b48275245035d6f345b9271eea8c6ea",
+      "gt_alt_sha256": "f2c694a7739b7f0adc3c06e0d029234df1fbfb703e912e638caaa1bc23c70a7c",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_014_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_014_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          244
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          183,
+          214
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          251
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          190,
+          220
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.4096,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_015",
+      "family": "gpcr",
+      "test_case": "ADA2A",
+      "chain_id": "A",
+      "sequence": "QVTLTLVCLAGLLMLLTVFGNVLVIIAVFTSRALKAPQNLFLVSLASADILVATLVIPFSLANEVMGYWYFGKAWCEIYLALDVLFCTSSIVHLCAISLDRYWSITQAIEYNLKRTPRRIKAIIITVWVISAVISFPPLISIEKKGGGGGPQPAEPRCEINDQKWYVISSCIGSFFAPCLIMILVYVRIYQIAKRRTRVPPSRRGPDAVAAPPGGTERRPNGLGPERSAGPGGAEAEPLPTQLNGAPGEPAPAGPRDTDALDLEESSSSDHAERPPGPRRPERGPRGKGKARASQVKPGDSLPRRGPGATGIGTPAAGPGEERVGAAKASRWRGRQNREKRFTFVLAVVIGVFVVCWFPFFFTYTLTAVGCSVPRTLFKFFFWFGYCNSSLNPVIYTIF",
+      "length": 399,
+      "msa_relpath": "msas/ax2_gpcr_015.a3m.gz",
+      "msa_sha256": "8dd7afdd505dfa7b46bd3283d6e10652e4a117a1b431fa4b26ff2c110daa0a8f",
+      "msa_depth": 16740,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "9CBL_R",
+      "gt_alt_ref_id": "6KUX_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_015_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_015_inactive.cif",
+      "gt_target_sha256": "4112000b3768d8e88c5fff7939f6c4b7ed273f1148ec557de9e6dee2fd10db94",
+      "gt_alt_sha256": "4270ee65717ea93477b7a2a5e6365391fcc440585543a13a1b46d2218a7a6ce8",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_015_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_015_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          244
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          179,
+          215
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          253
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          188,
+          224
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3042,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_016",
+      "family": "gpcr",
+      "test_case": "ADRB1",
+      "chain_id": "A",
+      "sequence": "AELLSQQWEAGMSLLMALVVLLIVAGNVLVIAAIGRTQRLQTLTNLFITSLACADLVMGLLVVPFGATLVVRGTWLWGSFLCECWTSLDVLCVTASIETLCVIAIDRYLAITSPFRYQSLMTRARAKVIICTVWAISALVSFLPIMMHWWRDEDPQALKCYQDPGCCDFVTNRAYAIASSIISFYIPLLIMIFVYLRVYREAKEQIRKIDRCEGRFYGSQEQPQPPPLPQHQPILGNGRASKRKTSRVMAMREHKALKTLGIIMGVFTLCWLPFFLVNIVNVFNRDLVPDWLFVFFNWLGYANSAFNPIIYCR",
+      "length": 313,
+      "msa_relpath": "msas/ax2_gpcr_016.a3m.gz",
+      "msa_sha256": "0964d8a87a29aa9efc7ba00a3b47476fbde2e0284a0d52b602cd4e2bb914d920",
+      "msa_depth": 11761,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8DCS_R",
+      "gt_alt_ref_id": "4BVN_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_016_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_016_inactive.cif",
+      "gt_target_sha256": "2cc8cccc7d11a4720fdf3715b26d3cdc9829d2b996e32d8b96e4193c4c96be29",
+      "gt_alt_sha256": "43cfa1db2cea017ae1f3d7caae5de4f98c107890c78bc22e996668273ffaf7f7",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_016_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_016_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          263
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          200,
+          234
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          275
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          204,
+          246
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3967,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_017",
+      "family": "gpcr",
+      "test_case": "ADRB2",
+      "chain_id": "A",
+      "sequence": "QERDEVWVVGMGIVMSLIVLAIVFGNVLVITAIAKFERLQTVTNYFITSLACADLVMGLAVVPFGAAHILMKMWTFGNFWCEFWTSIDVLCVTASIETLCVIAVDRYFAITSPFKYQSLLTKNKARVIILMVWIVSGLTSFLPIQMHWYRATHQEAINCYANETCCDFFTNQAYAIASSIVSFYVPLVIMVFVYSRVFQEAKRQLQKIDKSEGRFHVQNLSQVEQDGRTGHGLRRSSKFCLKEHKALKTLGIIMGTFTLCWLPFFIVNIVHVIQDNLIRKEVYILLNWIGYVNSGFNPLIYCR",
+      "length": 303,
+      "msa_relpath": "msas/ax2_gpcr_017.a3m.gz",
+      "msa_sha256": "27acf5981709b0d2e4c70805ae62e839a231d232bae74fac0cc650296039d0fc",
+      "msa_depth": 11223,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8GG0_R",
+      "gt_alt_ref_id": "6PS2_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_017_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_017_inactive.cif",
+      "gt_target_sha256": "184fafe7775e2f722c9a2daba4f703daced6fd8c6c279f1d6e15841c4fa689ab",
+      "gt_alt_sha256": "776b41d146fc00667e162bfa1a58c9d5e1402460985c737803076a0d26c2b63c",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_017_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_017_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          271
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          210,
+          242
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          269
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          203,
+          240
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.4034,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_018",
+      "family": "gpcr",
+      "test_case": "B1B1U5",
+      "chain_id": "A",
+      "sequence": "EPWQFSMLAAYMFLLIMLGFPINFLTLYVTVQHKKLRTPLNYILLNLAVADLFMVFGGFTTTLYTSLHGYFVFGPTGCNLEGFFATLGGEIALWSLVVLAIERYVVVCKPMSNFRFGENHAIMGVAFTWVMALACAAPPLVGWSRYIPEGMQCSCGIDYYTPHEETNNESFVIYMFVVHFIIPLIVIFFCYGQLVFTVKEAAAQQQESATTQKAEKEVTRMVIIMVIAFLICWLPYAGVAFYIFTHQGSDFGPIFMTIPAFFAKTSAVYNPVIYIMM",
+      "length": 277,
+      "msa_relpath": "msas/ax2_gpcr_018.a3m.gz",
+      "msa_sha256": "9f3bf6403ec2d8b0f2c5884791dd163fa32f3feb7f8f4d8ca28dedc3c30f900e",
+      "msa_depth": 8314,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "9EPP_R",
+      "gt_alt_ref_id": "6I9K_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_018_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_018_inactive.cif",
+      "gt_target_sha256": "0020553d998215c3e467a71d714b4661c55049f61800b729762bd4f0b72d3447",
+      "gt_alt_sha256": "d5b0858d22e442ff8b99f63ddfb20b419bea29b95e5b4d41b30506155eea3770",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_018_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_018_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          288
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          201,
+          257
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          226
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          179,
+          198
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3974,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_019",
+      "family": "gpcr",
+      "test_case": "CALRL",
+      "chain_id": "A",
+      "sequence": "NTHEKVKTALNLFYLTIIGHGLSIASLLISLGIFFYFKSLSCQRITLHKNLFFSFVCNSVVTIIHLTAVANNQALVATNPVSCKVSQFIHLYLMGCNYFWMLCEGIYLHTLIVVAVFAEKQHLMWYYFLGWGFPLIPACIHAIARSLYYNDNCWISSDTHLLYIIHGPICAALLVNLFFLLNIVRVLITKLKVTHQAESNLYMKAVRATLILVPLLGIEFVLIPWRPEGKIAEEVYDYIMHILMHFQGLLVSTIFCFF",
+      "length": 258,
+      "msa_relpath": "msas/ax2_gpcr_019.a3m.gz",
+      "msa_sha256": "75ce56e0370f7c8b9e9135881f282a83bd68e3da757c9418955f00f83d2a5561",
+      "msa_depth": 6810,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "6UVA_R",
+      "gt_alt_ref_id": "7KNT_R",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_019_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_019_inactive.cif",
+      "gt_target_sha256": "be288d413dde89bddb912951619ff291c0b2abd93bdeb32114afa1799a5d64c0",
+      "gt_alt_sha256": "7f67c44121f8605c4ba68d0b1c7eec33ee5f401b4e635339c0b71848b4a7172a",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_019_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_019_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          246
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          196,
+          220
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          239
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          190,
+          214
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.1858,
+      "is_family_centroid": false,
+      "is_class_a": false,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_020",
+      "family": "gpcr",
+      "test_case": "CCKAR",
+      "chain_id": "A",
+      "sequence": "WQPAVQILLYSLIFLLSVLGNTLVITVLIRNKRMRTVTNIFLLSLAVSDLMLCLFCMPFNLIPNLLKDFIFGSAVCKTTTYFMGTSVSVSTFNLVAISLERYGAICKPLQSRVWQTKSHALKVIAATWCLSFTIMTPYPIYSNLVPFTKNNNQTANMCRFLLPNDVMQQSWHTFLLLILFLIPGIVMMVAYGLISLELYQGIKFEASQKKSAKERKPSTTSSGKYEDSDGCYLQKTRPPRKLELRQLSTGSSSRANRIRSNSSAANLMAKKRVIRMLIVIVVLFFLCWMPIFSANAWRAYDTASAERRLSGTPISFILLLSYTSSCVNPIIYCFM",
+      "length": 335,
+      "msa_relpath": "msas/ax2_gpcr_020.a3m.gz",
+      "msa_sha256": "af958b6a71c50c4eb6b9f7901e0f0c8d389170e71b10a54acac2c54c32ec7aa3",
+      "msa_depth": 11027,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7MBX_R",
+      "gt_alt_ref_id": "7F8U_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_020_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_020_inactive.cif",
+      "gt_target_sha256": "bf413aa788cae1342243a6821a49486cd12a59d9b9aec4cca2e1da57e4cc7d08",
+      "gt_alt_sha256": "535056749084b91feef549e3e6679ed48b3effc3d30c48b73483c5b8034d16a2",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_020_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_020_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          278
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          205,
+          244
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          274
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          202,
+          240
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3739,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_021",
+      "family": "gpcr",
+      "test_case": "CCR2",
+      "chain_id": "A",
+      "sequence": "VKQIGAQLLPPLYSLVFIFGFVGNMLVVLILINCKKLKCLTDIYLLNLAISDLLFLITLPLWAHSAANEWVFGNAMCKLFTGLYHIGYFGGIFFIILLTIDRYLAIVHAVFALKARTVTFGVVTSVITWLVAVFASVPGIIFTKCQKEDSVYVCGPYFPRGWNNFHTIMRNILGLVLPLLIMVICYSGILKTLLRCRNEKKRHRAVRVIFTIMIVYFLFWTPYNIVILLNTFQEFFGLSNCESTSQLDQATQVTETLGMTHCCINPIIYAFV",
+      "length": 272,
+      "msa_relpath": "msas/ax2_gpcr_021.a3m.gz",
+      "msa_sha256": "e90b66186b7701c6a10bac6382ed82ce806074240c8ad89cd7c6c4238c78fdb0",
+      "msa_depth": 9698,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7XA3_R",
+      "gt_alt_ref_id": "6GPX_B",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_021_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_021_inactive.cif",
+      "gt_target_sha256": "6af709956d281c47a3bd84bedd8dd9cb1eee32fd4d58e3ef92156baaba713c6c",
+      "gt_alt_sha256": "85514fd9b23f8d29348c98e52b0065a085c5561d5c645f7d2bdcae6bd0234e1a",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_021_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_021_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          272
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          197,
+          237
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          261
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          193,
+          226
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3967,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_022",
+      "family": "gpcr",
+      "test_case": "CCR5",
+      "chain_id": "A",
+      "sequence": "KINVKQIAARLLPPLYSLVFIFGFVGNMLVILILINCKRLKSMTDIYLLNLAISDLFFLLTVPFWAHYAAAQWDFGNTMCQLLTGLYFIGFFSGIFFIILLTIDRYLAVVHAVFALKARTVTFGVVTSVITWVVAVFASLPGIIFTRSQKEGLHYTCSSHFPYSQYQFWKNFQTLKIVILGLVLPLLVMVICYSGILKTLLRCRNEKKRHRAVRLIFTIMIVYFLFWAPYNIVLLLNTFQEFFGLNNCSSSNRLDQAMQVTETLGMTHCCINPIIYAFV",
+      "length": 279,
+      "msa_relpath": "msas/ax2_gpcr_022.a3m.gz",
+      "msa_sha256": "d68a73fad6f690cac03cbeb5cd16987cc8c4fb100ed68a37965cced453c87539",
+      "msa_depth": 9680,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7O7F_C",
+      "gt_alt_ref_id": "6MEO_B",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_022_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_022_inactive.cif",
+      "gt_target_sha256": "414b769145739e14e9ded1f872f9be7eb31008b9e0c64977d00e2fa0ddaefb85",
+      "gt_alt_sha256": "9f7e2d8cb21d1ec1e1119899beccd6c0b36b857a4e5c1b4b74d6fd25a69a013e",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_022_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_022_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          279
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          204,
+          244
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          278
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          203,
+          243
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3969,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_023",
+      "family": "gpcr",
+      "test_case": "CCR6",
+      "chain_id": "A",
+      "sequence": "QEVRQFSRLFVPIAYSLICVFGLLGNILVVITFAFYKKARSMTDVYLLNMAIADILFVLTLPFWAVSHATGAWVFSNATCKLLKGIYAINFNCGMLLLTCISMDRYIAIVQATKSFRLRSRTLPRSKIICLVVWGLSVIISSSTFVFNQKYNTQGSDVCEPKYQTVSEPIRWKLLMLGLELLFGFFIPLMFMIFCYTFIVKTLVQAQNSKRHKAIRVIIAVVLVFLACQIPHNMVLLVTAANLGKMNRSCQSEKLIGYTKTVTEVLAFLHCCLNPVLYAFI",
+      "length": 281,
+      "msa_relpath": "msas/ax2_gpcr_023.a3m.gz",
+      "msa_sha256": "2a9b0bbc1eb89c4978bd9f2228842b848ebe2458c3cba0a9c94a7cde9f356620",
+      "msa_depth": 8707,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "6WWZ_R",
+      "gt_alt_ref_id": "9D3G_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_023_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_023_inactive.cif",
+      "gt_target_sha256": "028db2c4176805880c2029a4367d3c981e5585b020cf9308e82b9aa3c7569d19",
+      "gt_alt_sha256": "df966c67db5da95953d280d8411f59961f83a3ce166f34d0950026f3d0bde488",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_023_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_023_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          281
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          208,
+          246
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          254
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          189,
+          224
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3991,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_024",
+      "family": "gpcr",
+      "test_case": "CCR8",
+      "chain_id": "A",
+      "sequence": "QTNGKLLLAVFYCLLFVFSLLGNSLVILVLVVCKKLRSITDVYLLNLALSDLLFVFSFPFQTYYLLDQWVFGTVMCKVVSGFYYIGFYSSMFFITLMSVDRYLAVVHAVYALKVRTIRMGTTLCLAVWLTAIMATIPLLVFYQVASEDGVLQCYSFYNQQTLKWKIFTNFKMNILGLLIPFTIFMFCYIKILHQLKRCQNHNKTKAIRLVLIVVIASLLFWVPFNVVLFLTSLHSMHILDGCSISQQLTYATHVTEIISFTHCCVNPVIYAFV",
+      "length": 273,
+      "msa_relpath": "msas/ax2_gpcr_024.a3m.gz",
+      "msa_sha256": "2dd9b67ea6ee70317fa3caf32a50a113abce12416cbb4ee7054e401bc9212921",
+      "msa_depth": 10072,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8XML_R",
+      "gt_alt_ref_id": "8TLM_C",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_024_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_024_inactive.cif",
+      "gt_target_sha256": "02aad1e31e966ba821fadfa8bee7efa69523c4a53b435187559078ec25e2a330",
+      "gt_alt_sha256": "b4b6690bf9ae7cce67dc0cb11fdde235547d2cbd483c5666d1aedbfca71304e0",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_024_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_024_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          215
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          164,
+          196
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          255
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          195,
+          224
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.4087,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_025",
+      "family": "gpcr",
+      "test_case": "CNR1",
+      "chain_id": "A",
+      "sequence": "NPSQQLAIAVLSLTLGTFTVLENLLVLCVILHSRSLRCRPSYHFIGSLAVADLLGSVIFVYSFIDFHVFHRKDSRNVFLFKLGGVTASFTASVGSLFLTAIDRYISIHRPLAYKRIVTRPKAVVAFCLMWTIAIVIAVLPLLGWNCEKLQSVCSDIFPHIDETYLMFWIGVTSVLLLFIVYAYMYILWKAHSHAVRMIQRGTQKSIIIHTSEDGKVQVTRPDQARMDIRLAKTLVLILVVLIICWGPLLAIMVYDVFGKMNKLIKTVFAFCSMLCLLNSTVNPIIYALR",
+      "length": 289,
+      "msa_relpath": "msas/ax2_gpcr_025.a3m.gz",
+      "msa_sha256": "cf1e022986ac6b72907e9a277868089b79036abdfb1ec638ec4779f2428675e5",
+      "msa_depth": 3648,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8GHV_D",
+      "gt_alt_ref_id": "9BA0_R",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_025_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_025_inactive.cif",
+      "gt_target_sha256": "618f73a4765805871eb5e8fa580877ee7f0bb395a39653dd8902c241ef3fb08a",
+      "gt_alt_sha256": "89848c6372f439ea2974dfb9a8bb3af38cadcd22df9b69878b132670e66a7025",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_025_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_025_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          260
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          195,
+          229
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          258
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          190,
+          227
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3824,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_026",
+      "family": "gpcr",
+      "test_case": "CXCR3",
+      "chain_id": "A",
+      "sequence": "QDFSLNFDRAFLPALYSLLFLLGLLGNGAVAAVLLSRRTALSSTDTFLLHLAVADTLLVLTLPLWAVDAAVQWVFGSGLCKVAGALFNINFYAGALLLACISFDRYLNIVHATQLYRRGPPARVTLTCLAVWGLCLLFALPDFIFLSAHHDERLNATHCQYNFPQVGRTALRVLQLVAGFLLPLLVMAYCYAHILAVLLVSRGQRRLRAMRLVVVVVVAFALCWTPYHLVVLVDILMDLGALARNCGRESRVDVAKSVTSGLGYMHCCLNPLLYAFV",
+      "length": 277,
+      "msa_relpath": "msas/ax2_gpcr_026.a3m.gz",
+      "msa_sha256": "4c13078357448d3fd912c5073d563ebbf274bfc15ad0d0b3a0dadbb849215240",
+      "msa_depth": 8638,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8HNM_R",
+      "gt_alt_ref_id": "8K2W_R",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_026_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_026_inactive.cif",
+      "gt_target_sha256": "e952e6723b7e67295f4c4994edc69eeb7e5054cabc26f484c180c28de4b0bf86",
+      "gt_alt_sha256": "04f9610842cabacd03e4aa87cf14bc46696ea25f418584980e1c1b34c67ca249",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_026_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_026_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          262
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          189,
+          225
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          264
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          194,
+          227
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3761,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": true,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_027",
+      "family": "gpcr",
+      "test_case": "CXCR4",
+      "chain_id": "A",
+      "sequence": "REENANFNKIFLPTIYSIIFLTGIVGNGLVILVMGYQKKLRSMTDKYRLHLSVADLLFVITLPFWAVDAVANWYFGNFLCKAVHVIYTVNLYSSVLILAFISLDRYLAIVHATNSQRPRKLLAEKVVYVGVWIPALLLTIPDFIFANVSEADDRYICDRFYPNDLWVVVFQFQHIMVGLILPGIVILSCYCIIISKLSHSKGHQKRKALKTTVILILAFFACWLPYYIGISIDSFILLEIIKQGCEFENTVHKWISITEALAFFHCCLNPILYAFL",
+      "length": 276,
+      "msa_relpath": "msas/ax2_gpcr_027.a3m.gz",
+      "msa_sha256": "ea77efd2c5451f0664cecc0c67cd611c40a84ef0d53c9d9879cef9fbb681d8b5",
+      "msa_depth": 8811,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8U4N_R",
+      "gt_alt_ref_id": "3OE0_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_027_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_027_inactive.cif",
+      "gt_target_sha256": "ab3e4cd318f11a5fb304b0e40678833ffa468992ffac67af7a31e34ed01cccf5",
+      "gt_alt_sha256": "e8ce4045615ebc2e336e83a59a0b772dbf54a48ed80e6a5344d0fa9adebcec6d",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_027_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_027_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          270
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          198,
+          233
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          265
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          195,
+          230
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3952,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_028",
+      "family": "gpcr",
+      "test_case": "DRD2",
+      "chain_id": "A",
+      "sequence": "RPHYNYYATLLTLLIAVIVFGNVLVCMAVSREKALQTTTNYLIVSLAVADLLVATLVMPWVVYLEVVGEWKFSRIHCDIFVTLDVMMCTASILNLCAISIDRYTAVAMPMLYNTRYSSKRRVTVMISIVWVLSFTISCPLLFGLNNADQNECIIANPAFVVYSSIVSFYVPFIVTLLVYIKIYIVLRRRRKRVNTKRSSRAFRAHLRAPLKGNCTHPEDMKLCTVIMKSNGSFPVNRRRVEAARRAQELEMEMLSSTSPPERTRYSPIPPSHHQLTLPDPSHHGLHSTPDSPAKPEKNGHAKDHPKIAKIFEIQTMPNGKTRTSLKTMSRRKLSQQKEKKATQMLAIVLGVFIICWLPFFITHILNIHCDCNIPPVLYSAFTWLGYVNSAVNPIIYTTF",
+      "length": 399,
+      "msa_relpath": "msas/ax2_gpcr_028.a3m.gz",
+      "msa_sha256": "7c0dbbca41b01f89808ae5c7ac1877442744ed287418675b01aa5c94d88b1e17",
+      "msa_depth": 19146,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7JVR_R",
+      "gt_alt_ref_id": "6CM4_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_028_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_028_inactive.cif",
+      "gt_target_sha256": "d1d0092d84b04391bf7c7b958a415240ba04b32babd2e6b694cc560a964fffa4",
+      "gt_alt_sha256": "c478114524ca489d636ff4cd5e0189a085282abb2aa9a3327ee90cc60e06c9a1",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_028_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_028_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          257
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          192,
+          227
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          250
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          184,
+          220
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.319,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_029",
+      "family": "gpcr",
+      "test_case": "DRD4",
+      "chain_id": "A",
+      "sequence": "AGQGAAALVGGVLLIGAVLAGNSLVCVSVATERALQTPTNSFIVSLAAADLLLALLVLPLFVYSEVQGGAWLLSPRLCDALMAMDVMLCTASIFNLCAISVDRFVAVAVPLRYNRQGGSRRQLLLIGATWLLSAAVAAPVLCGLNDVRGRDPAVCRLEDRDYVVYSSVCSFFLPCPLMLLLYWATFRGLQRWEVARRAKLHGRAPRRPSGPGPPSPTPPAPRLPQDPCGPDCAPPAPGLPRGPCGPDCAPAAPSLPQDPCGPDCAPPAPGLPPDPCGSNCAPPDAVRAAALPPQTPPQTRRRRRAKITGRERKAMRVLPVVVGAFLLCWTPFFVVHITQALCPACSVPPRLVSAVTWLGYVNSALNPVIYTVF",
+      "length": 373,
+      "msa_relpath": "msas/ax2_gpcr_029.a3m.gz",
+      "msa_sha256": "9068175f6bc21d58402339ee952ce16e1faf7817cea1f30ff958847f3deb3d2a",
+      "msa_depth": 14654,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8IRU_R",
+      "gt_alt_ref_id": "5WIU_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_029_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_029_inactive.cif",
+      "gt_target_sha256": "88fa536f238476ed815969fa2ad1e92c9bfc038b5795d5b468b1bd79e2beb7a9",
+      "gt_alt_sha256": "46704f75d9a72d5e8a82beb55f8e0f9330b6604420bc5003553d157947a0879f",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_029_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_029_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          258
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          196,
+          227
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          258
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          189,
+          227
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3253,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_030",
+      "family": "gpcr",
+      "test_case": "EDNRA",
+      "chain_id": "A",
+      "sequence": "PQQTKITSAFKYINTVISCTIFIVGMVGNATLLRIIYQNKCMRNGPNALIASLALGDLIYVVIDLPINVFKLLAGRWPFDHNDFGVFLCKLFPFLQKSSVGITVLNLCALSVDRYRAVASWSRVQGIGIPLVTAIEIVSIWILSFILAIPEAIGFVMVPFEYRGEQHKTCMLNATSKFMEFYQDVKDWWLFGFYFCMPLVCTAIFYTLMTCEMLNRRNGSLRIALSEHLKQRREVAKTVFCLVVIFALCWFPLHLSRILKKTVYNEMDKNRCELLSFLLLMDYIGINLATMNSCINPIALYFV",
+      "length": 303,
+      "msa_relpath": "msas/ax2_gpcr_030.a3m.gz",
+      "msa_sha256": "8b448ecfe1b7c559fc3e118d204da59379b293bc2cbf0f8657fb3f8055952215",
+      "msa_depth": 3695,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8HCQ_R",
+      "gt_alt_ref_id": "8XVL_R",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_030_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_030_inactive.cif",
+      "gt_target_sha256": "0e6543031fff9d36c4deeee9a07b59784e0a76915be8fea722f05fcf6afdd903",
+      "gt_alt_sha256": "e4d15ac861328103ae57519af2f1e432134f1a2eb48a36e5fce38044676fb067",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_030_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_030_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          293
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          216,
+          255
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          271
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          197,
+          232
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3617,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_031",
+      "family": "gpcr",
+      "test_case": "EDNRB",
+      "chain_id": "A",
+      "sequence": "QGPIEIKETFKYINTVVSCLVFVLGIIGNSTLLRIIYKNKCMRNGPNILIASLALGDLLHIVIDIPINVYKLLAEDWPFGAEMCKLVPFIQKASVGITVLSLCALSIDRYRAVASWSRIKGIGVPKWTAVEIVLIWVVSVVLAVPEAIGFDIITMDYKGSYLRICLLHPVQKTAFMQFYKTAKDWWLFSFYFCLPLAITAFFYTLMTCEMLRKKSGMQIALNDHLKQRREVAKTVFCLVLVFALCWLPLHLSRILKLTLYNQNDPNRCELLSFLLVLDYIGINMASLNSCINPIALYLV",
+      "length": 299,
+      "msa_relpath": "msas/ax2_gpcr_031.a3m.gz",
+      "msa_sha256": "1d4e5616a7389e054367c8f09d8aaf1ab4544e2fb4b7d8d82c21954fcd3ea4ae",
+      "msa_depth": 4554,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8IY5_R",
+      "gt_alt_ref_id": "5GLI_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_031_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_031_inactive.cif",
+      "gt_target_sha256": "4cc64c0d500b466ac02de59af96a2fb23536da1d4119e3ef15029010bf97438d",
+      "gt_alt_sha256": "5d56c385e6a9f4a4eca7be20a7a9593d2bbac4c21c7d3c67dfdf047baa6e2e2b",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_031_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_031_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          299
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          221,
+          260
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          291
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          213,
+          252
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3769,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_032",
+      "family": "gpcr",
+      "test_case": "FSHR",
+      "chain_id": "A",
+      "sequence": "YNILRVLIWFISILAITGNIIVLVILTTSQYKLTVPRFLMCNLAFADLCIGIYLLLIASVDIHTKSQYHNYAIDWQTGAGCDAAGFFTVFASELSVYTLTAITLERWHTITHAMQLDCKVQLRHAASVMVMGWIFAFAAALFPIFGISSYMKVSICLPMDIDSPLSQLYVMSLLVLNVLAFVVICGCYIHIYLTVRNPNIVSSSSDTRIAKRMAMLIFTDFLCMAPISFFAISASLKVPLITVSKAKILLVLFHPINSCANPFLYAIF",
+      "length": 268,
+      "msa_relpath": "msas/ax2_gpcr_032.a3m.gz",
+      "msa_sha256": "2c198e432215f6ea5dc57b56f463ee4a2e0754e5ba180ce26f7cc94b2937bbe8",
+      "msa_depth": 4719,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8I2G_R",
+      "gt_alt_ref_id": "8I2H_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_032_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_032_inactive.cif",
+      "gt_target_sha256": "9217ffd3e2af4394b23548bc8d3a02eb1f7bcd4570264b0dd2c9507ff892f8d6",
+      "gt_alt_sha256": "85a3ff56f7ebf2bcf18db52effe0f518b67ba3d78bb7694572c9127f72aa27eb",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_032_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_032_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          268
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          201,
+          237
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          263
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          196,
+          232
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3679,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_033",
+      "family": "gpcr",
+      "test_case": "FZD7",
+      "chain_id": "A",
+      "sequence": "FKEEERRFARLWVGVWSVLCCASTLFTVLTYLVDMRRFSYPERPIIFLSGCYFMVAVAHVAGFLLEDRAVCVERFSDDGYRTVAQGTKKEGCTILFMVLYFFGMASSIWWVILSLTWFLAAGMKWGHEAIEANSQYFHLAAWAVPAVKTITILAMGQVDGDLLSGVCYVGLSSVDALRGFVLAPLFVYLFIGTSFLLAGFVSLFRIRTIMKHDGTKTEKLEKLMVRIGVFSVLYTVPATIVLACYFYEQAFREHWERTWLLQTCKSYAVPCPPGHFPPMSPDFTVFMIKYLMTMIVGITTGFWIW",
+      "length": 305,
+      "msa_relpath": "msas/ax2_gpcr_033.a3m.gz",
+      "msa_sha256": "aa0d3acc0057e76f8ab42c45b3c69bf3b40da6e4c8351be19805b0e1fffc2335",
+      "msa_depth": 3774,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7EVW_R",
+      "gt_alt_ref_id": "9EPO_D",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_033_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_033_inactive.cif",
+      "gt_target_sha256": "2495f529e77057223d898bcfac853d8ed156ba806e9e612e086514614c292ddd",
+      "gt_alt_sha256": "d43251690a095503f1d88c7e18bc68fe61dd1a4c601b683a9212f184e5e98f26",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_033_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_033_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          288
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          215,
+          264
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          293
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          207,
+          256
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.1314,
+      "is_family_centroid": false,
+      "is_class_a": false,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_034",
+      "family": "gpcr",
+      "test_case": "GHSR",
+      "chain_id": "A",
+      "sequence": "PAPLLAGVTATCVALFVVGIAGNLLTMLVVSRFRELRTTTNLYLSSMAFSDLLIFLCMPLDLVRLWQYRPWNFGDLLCKLFQFVSESCTYATVLTITALSVERYFAICFPLRAKVVVTKGRVKLVIFVIWAVAFCSAGPIFVLVGVEHENGTDPWDTNECRPTEFAVRSGLLTVMVWVSSIFFFLPVFCLTVLYSLIGRKLWRRRRGDAVVGASLRDQNHKQTVKMLAVVVFAFILCWLPFHVGRYLFSKSFEPGSLEIAQISQYCNLVSFVLFYLSAAINPILYNIM",
+      "length": 288,
+      "msa_relpath": "msas/ax2_gpcr_034.a3m.gz",
+      "msa_sha256": "1794048c0dc9e94738b27aab0937741a7a93f3bdb0a35ee68d14679f7357e2d9",
+      "msa_depth": 7249,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7NA8_R",
+      "gt_alt_ref_id": "6KO5_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_034_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_034_inactive.cif",
+      "gt_target_sha256": "89d9a6fc45b5fb4e859a0b70e311ef8b94f80fa1066fc73ecc0b124022c5db6d",
+      "gt_alt_sha256": "2f0e531060b768ccca376a2ba5aeacecea8d50e7b91dc055b6693e56b0d16b11",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_034_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_034_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          271
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          198,
+          236
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          275
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          208,
+          248
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3955,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_035",
+      "family": "gpcr",
+      "test_case": "GPR6",
+      "chain_id": "A",
+      "sequence": "AVNPWDVLLCVSGTVIAGENALVVALIASTPALRTPMFVLVGSLATADLLAGCGLILHFVFQYLVPSETVSLLTVGFLVASFAASVSSLLAITVDRYLSLYNALTYYSRRTLLGVHLLLAATWTVSLGLGLLPVLGWNCLAERAACSVVRPLARSHVALLSAAFFMVFGIMLHLYVRICQVVWRHAHQIALQQHCLAPPHLAATRKGVGTLAVVLGTFGASWLPFAIYCVVGSHEDPAVYTYATLLPATYNSMINPIIYAFR",
+      "length": 262,
+      "msa_relpath": "msas/ax2_gpcr_035.a3m.gz",
+      "msa_sha256": "308ea3bf2f083d1ed03c57c86f3fe37849d3959539a83114d59ccb845f15a386",
+      "msa_depth": 3538,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8TYW_A",
+      "gt_alt_ref_id": "8T1V_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_035_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_035_inactive.cif",
+      "gt_target_sha256": "8de618d9a1110bb54bd9d0fddac2159f21e06ca16a4b9c3be0552d2457c3c477",
+      "gt_alt_sha256": "5960efe82b4ee1560a8c192c167fbd68aacbd12478c70636cf2228df26f23bda",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_035_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_035_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          252
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          193,
+          222
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          249
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          186,
+          219
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3575,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_036",
+      "family": "gpcr",
+      "test_case": "HRH1",
+      "chain_id": "A",
+      "sequence": "PLVVVLSTICLVTVGLNLLVLYAVRSERKLHTVGNLYIVSLSVADLIVGAVVMPMNILYLLMSKWSLGRPLCLFWLSMDYVASTASIFSVFILCIDRYRSVQQPLRYLKYRTKTRASATILGAWFLSFLWVIPILGWNHFMQQTSVRREDKCETDFYDVTWFKVMTAIINFYLPTLLMLWFYAKIYKAVRQHCQHRELINRSLPSFSEIKLRPENPKGDAKKPGKESPWEVLKRKPKDAGGGSVLKSPSQTPKEMKSPVVFSQEDDREVDKLYCFPLDIVHMQAAAEGSSRDYVAVNRSHGQLKTDEQGLNTHGASEISEDQMLGDSQSFSRTDSDTTTETAPGKGKLRSGSNTGLDYIKFTWKRLRSHSRQYVSGLHMNRERKAAKQLGFIMAAFILCWIPYFIFFMVIAFCKNCCNEHLHMFTIWLGYINSTLNPLIYPLC",
+      "length": 443,
+      "msa_relpath": "msas/ax2_gpcr_036.a3m.gz",
+      "msa_sha256": "e3163704cbe06cba3b6bbe2f7dbce7f53ae0405044d1794c5505586afccb0bcd",
+      "msa_depth": 15425,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8YN2_R",
+      "gt_alt_ref_id": "8X5Y_B",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_036_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_036_inactive.cif",
+      "gt_target_sha256": "827e69db699782654c31395d35815f891015b6d4e91420a9bb3bee98483201e4",
+      "gt_alt_sha256": "67963e45a66a93e76803320760a89bede0f16517035422fdfc690fa34bcfc1f4",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_036_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_036_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          257
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          193,
+          227
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          251
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          187,
+          221
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.2871,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_037",
+      "family": "gpcr",
+      "test_case": "HRH2",
+      "chain_id": "A",
+      "sequence": "FCLDSTACKITITVVLAVLILITVAGNVVVCLAVGLNRRLRNLTNCFIVSLAITDLLLGLLVLPFSAIYQLSCKWSFGKVFCNIYTSLDVMLCTASILNLFMISLDRYCAVMDPLRYPVLVTPVRVAISLVLIWVISITLSFLSIHLGWNSRNETSKGNHTTSKCKVQVNEVYGLVDGLVTFYLPLLIMCITYYRIFKVARDQAKRINHISSWKAATIREHKATVTLAAVMGAFIICWFPYFTAFVYRGLRGDDAINEVLEAIVLWLGYANSALNPILYAAL",
+      "length": 282,
+      "msa_relpath": "msas/ax2_gpcr_037.a3m.gz",
+      "msa_sha256": "532b54c87049a56de65c450fc16291d059ffeaf1479c7101cc7522a3f3555fdd",
+      "msa_depth": 11239,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8YN3_R",
+      "gt_alt_ref_id": "7UL3_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_037_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_037_inactive.cif",
+      "gt_target_sha256": "b96efa352b252fbb2c487f8795974e73810bd7d6c15e4531007f96c265b1332a",
+      "gt_alt_sha256": "6dcccd729ce36797a6f3f4b924e33e1b2075397c27040298c59ffd4e1abe3227",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_037_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_037_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          269
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          198,
+          238
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          239
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          180,
+          208
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3945,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": true,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_038",
+      "family": "gpcr",
+      "test_case": "HRH3",
+      "chain_id": "A",
+      "sequence": "VLAALMALLIVATVLGNALVMLAFVADSSLRTQNNFFLLNLAISDFLVGAFCIPLYVPYVLTGRWTFGRGLCKLWLVVDYLLCTSSAFNIVLISYDRFLSVTRAVSYRAQQGDTRRAVRKMLLVWVLAFLLYGPAILSWEYLSGGSSIPEGHCYAEFFYNWYFLITASTLEFFTPFLSVTFFNLSIYLNIQRRTRLRLDGAREAAGPEPPPEAQPSPPPPPGCWGCWQKGHGEAMPLHRYGVGEAAVGAEAGEATLGGGGGGGSVASPTSSSGSSSRGTERPRSLKRGSKPSASSASLEKRMKMVSQSFTQRFRLSRDRKVAKSLAVIVSIFGLCWAPYTLLMIIRAACHGHCVPDYWYETSFWLLWANSAVNPVLYPLC",
+      "length": 380,
+      "msa_relpath": "msas/ax2_gpcr_038.a3m.gz",
+      "msa_sha256": "b87ee9f1c4577a0245bf15137f78203ae5cdd5ab4ed1b835b7ce2bc4a9d4b93e",
+      "msa_depth": 12808,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8YN5_R",
+      "gt_alt_ref_id": "7F61_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_038_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_038_inactive.cif",
+      "gt_target_sha256": "767e0c91d66f749e534a00dce22a355b53b3561bed6c1efbbd2900eb297218e5",
+      "gt_alt_sha256": "1096237f2e3f21b7dc97fcd46b986253b21858db7aec288b2d53a781359f84ae",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_038_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_038_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          274
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          205,
+          243
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          269
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          200,
+          238
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3171,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_039",
+      "family": "gpcr",
+      "test_case": "LSHR",
+      "chain_id": "A",
+      "sequence": "YDFLRVLIWLINILAIMGNMTVLFVLLTSRYKLTVPRFLMCNLSFADFCMGLYLLLIASVDSQTKGQYYNHAIDWQTGSGCSTAGFFTVFASELSVYTLTVITLERWHTITYAIHLDQKLRLRHAILIMLGGWLFSSLIAMLPLVGVSNYMKVSICFPMDVETTLSQVYILTILILNVVAFFIICACYIKIYFAVRNPELMATNKDTKIAKKMAILIFTDFTCMAPISFFAISAAFKVPLITVTNSKVLLVLFYPINSCANPFLYAIF",
+      "length": 268,
+      "msa_relpath": "msas/ax2_gpcr_039.a3m.gz",
+      "msa_sha256": "de73992ab202b2151afa8266ae7a1dda8e78d36840124bce7274a6cddda5bbfc",
+      "msa_depth": 4792,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7FII_R",
+      "gt_alt_ref_id": "7FIJ_R",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_039_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_039_inactive.cif",
+      "gt_target_sha256": "083806dcc24171c0b61a0ba1d7fbad7f9e36f76c4142ec0edb5254abd1ea8d86",
+      "gt_alt_sha256": "b5853c9a1ba937030758799a6ca190872b79dbc84aae537a515a0912d9e9f9ab",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_039_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_039_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          268
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          201,
+          237
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          263
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          196,
+          232
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3653,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_040",
+      "family": "gpcr",
+      "test_case": "MCHR1",
+      "chain_id": "A",
+      "sequence": "SYINIIMPSVFGTICLLGIIGNSTVIFAVVKKSKLHWCNNVPDIFIINLSVVDLLFLLGMPFMIHQLMGNGVWHFGETMCTLITAMDANSQFTSTYILTAMAIDRYLATVHPISSTKFRKPSVATLVICLLWALSFISITPVWLYARLIPFPGGAVGCGIRLPNPDTDLYWFTLYQFFLAFALPFVVITAAYVRILQRMTSSVAPASQRSIRLRTKRVTRTAIAICLVFFVCWAPYYVLQLTQLSISRPTLTFVYLYNAAISLGYANSCLNPFVYIVL",
+      "length": 278,
+      "msa_relpath": "msas/ax2_gpcr_040.a3m.gz",
+      "msa_sha256": "dfb3c8ab33dc4e7ef4f7a43182912a799355ac1ee6b394a26bc2241b9789a853",
+      "msa_depth": 6931,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8WWK_R",
+      "gt_alt_ref_id": "8YNS_R",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_040_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_040_inactive.cif",
+      "gt_target_sha256": "a54a2273bc4e09a5134d79b5f6baee1eaef3f04e34635d25b178f9590d993fb1",
+      "gt_alt_sha256": "da063b5dde705e23fa95e2e5fe80793735a3087519a8b69098db87396912ed47",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_040_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_040_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          277
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          206,
+          245
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          261
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          190,
+          229
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3851,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_041",
+      "family": "gpcr",
+      "test_case": "MTR1A",
+      "chain_id": "A",
+      "sequence": "PSWLASALACVLIFTIVVDILGNLLVILSVYRNKKLRNAGNIFVVSLAVADLVVAIYPYPLVLMSIFNNGWNLGYLHCQVSGFLMGLSVIGSIFNITGIAINRYCYICHSLKYDKLYSSKNSLCYVLLIWLLTLAAVLPNLRAGTLQYDPRIYSCTFAQSVSSAYTIAVVVFHFLVPMIIVIFCYLRIWILVLQVRQRVKPDRKPKLKPQDFRNFVTMFVVFVLFAICWAPLNFIGLAVASDPASMVPRIPEWLFVASYYMAYFNSCLNAIIYGLL",
+      "length": 276,
+      "msa_relpath": "msas/ax2_gpcr_041.a3m.gz",
+      "msa_sha256": "6939efd152c7a9f8b7a1eee044c84eeeda5e7d500899788e125fcd029882ddd9",
+      "msa_depth": 8681,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7VGY_A",
+      "gt_alt_ref_id": "6ME2_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_041_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_041_inactive.cif",
+      "gt_target_sha256": "a66ef4d04ccf4233f71c17a9bf8797cb22da884f98c0e4ddb5620f5bb6f51f26",
+      "gt_alt_sha256": "efda7fe801d7e01d4885ecfaa8441320f00cee0176eb82d5b374b747be728041",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_041_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_041_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          266
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          201,
+          232
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          267
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          196,
+          233
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3971,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_042",
+      "family": "gpcr",
+      "test_case": "NK1R",
+      "chain_id": "A",
+      "sequence": "PAWQIVLWAAAYTVIVVTSVVGNVVVMWIILAHKRMRTVTNYFLVNLAFAEASMAAFNTVVNFTYAVHNEWYYGLFYCKFHNFFPIAAVFASIYSMTAVAFDRYMAIIHPLQPRLSATATKVVICVIWVLALLLAFPQGYYSTTETMPSRVVCMIEWPEHPNKIYEKVYHICVTVLIYFLPLLVIGYAYTVVGITLWASEIPGDSSDRYHEQVSAKRKVVKMMIVVVCTFAICWLPFHIFFLLPYINPDLYLKKFIQQVYLAIMWLAMSSTMYNPIIYCCL",
+      "length": 281,
+      "msa_relpath": "msas/ax2_gpcr_042.a3m.gz",
+      "msa_sha256": "01b9febb5c18f13067a27e7774b52287f1265bf39633dc5f5d22bf290acb7b3d",
+      "msa_depth": 10420,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8U26_R",
+      "gt_alt_ref_id": "6E59_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_042_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_042_inactive.cif",
+      "gt_target_sha256": "46c02f995c66a917c80c04ba3815fdd98618f233f9536f08ff306b95a44feff4",
+      "gt_alt_sha256": "14c312b2c3f10963862d08559f1aea82c831c2c101ca23132f3ebddf593ef88d",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_042_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_042_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          267
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          197,
+          233
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          271
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          200,
+          237
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3901,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_043",
+      "family": "gpcr",
+      "test_case": "NPY2R",
+      "chain_id": "A",
+      "sequence": "EVQVVLILAYCSIILLGVIGNSLVIHVVIKFKSMRTVTNFFIANLAVADLLVNTLCLPFTLTYTLMGEWKMGPVLCHLVPYAQGLAVQVSTITLTVIALDRHRCIVYHLESKISKRISFLIIGLAWGISALLASPLAIFREYSLIEIIPDFEIVACTEKWPGEEKSIYGTVYSLSSLLILYVLPLGIISFSYTRIWSKLKNHVSPGAANDHYHQRRQKTTKMLVCVVVVFAVSWLPLHAFQLAVDIDSQVLDLKEYKLIFTVFHIIAMCSTFANPLLYGWM",
+      "length": 281,
+      "msa_relpath": "msas/ax2_gpcr_043.a3m.gz",
+      "msa_sha256": "9bc1c2f30e99cd624629e105fd5f3fc7e69b664c486376d50b1d4a73ce0c5ea5",
+      "msa_depth": 10319,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8K6N_E",
+      "gt_alt_ref_id": "7DDZ_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_043_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_043_inactive.cif",
+      "gt_target_sha256": "03e3b35949a114fb513ed0d23bbb382ca7a190f67b3f4bef22a53a76d811422f",
+      "gt_alt_sha256": "f4cc090c849e8c34daf5f2d39acb88e2f799205ed320e9e9c41b36ea74a6439b",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_043_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_043_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          281
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          208,
+          247
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          275
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          203,
+          241
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3964,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_044",
+      "family": "gpcr",
+      "test_case": "OPRK",
+      "chain_id": "A",
+      "sequence": "AIPVIITAVYSVVFVVGLVGNSLVMFVIIRYTKMKTATNIYIFNLALADALVTTTMPFQSTVYLMNSWPFGDVLCKIVISIDYYNMFTSIFTLTMMSVDRYIAVCHPVKALDFRTPLKAKIINICIWLLSSSVGISAIVLGGTKVREDVDVIECSLQFPDDDYSWWDLFMKICVFIFAFVIPVLIIIVCYTLMILRLKSVRLLSGSREKDRNLRRITRLVLVVVAVFVVCWTPIHIFILVEALGSTSHSTAALSSYYFCIALGYTNSSLNPILYAFL",
+      "length": 277,
+      "msa_relpath": "msas/ax2_gpcr_044.a3m.gz",
+      "msa_sha256": "e53cd4e9412cdc5d00f89b5afa7472771832d55a3602edba87445cbe89dc145b",
+      "msa_depth": 9994,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8FEG_B",
+      "gt_alt_ref_id": "6VI4_B",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_044_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_044_inactive.cif",
+      "gt_target_sha256": "ebaa790eeb31e0fc5ef1282f4dea8cce964530a81a0b0d94d50939e583def4b8",
+      "gt_alt_sha256": "892c3a1ce908fc905ec6f9ba3f08651ae2deb7d6d44aa712fe82ff9474e36af3",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_044_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_044_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          271
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          199,
+          238
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          257
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          192,
+          231
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.4245,
+      "is_family_centroid": true,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_045",
+      "family": "gpcr",
+      "test_case": "OPSD",
+      "chain_id": "A",
+      "sequence": "EPWQFSMLAAYMFLLIMLGFPINFLTLYVTVQHKKLRTPLNYILLNLAVADLFMVFGGFTTTLYTSLHGYFVFGPTGCNLEGFFATLGGEIALWSLVVLAIERYVVVCKPMSNFRFGENHAIMGVAFTWVMALACAAPPLVGWSRYIPEGMQCSCGIDYYTPHEETNNESFVIYMFVVHFIIPLIVIFFCYGQLVFTVKEAAAQQQESATTQKAEKEVTRMVIIMVIAFLICWLPYAGVAFYIFTHQGSDFGPIFMTIPAFFAKTSAVYNPVIYIMM",
+      "length": 277,
+      "msa_relpath": "msas/ax2_gpcr_045.a3m.gz",
+      "msa_sha256": "9f3bf6403ec2d8b0f2c5884791dd163fa32f3feb7f8f4d8ca28dedc3c30f900e",
+      "msa_depth": 8314,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "4X1H_A",
+      "gt_alt_ref_id": "8A6E_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_045_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_045_inactive.cif",
+      "gt_target_sha256": "57c2b0e3dfff319b6320d7739ae0696ebea8d584944f12423ac379187692ac41",
+      "gt_alt_sha256": "8960ca6ff802b2b6aadd1458e945f0924390f627627529fcbdcd64bd09d28482",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_045_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_045_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          277
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          207,
+          246
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          258
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          193,
+          227
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3974,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_046",
+      "family": "gpcr",
+      "test_case": "OX2R",
+      "chain_id": "A",
+      "sequence": "YEWVLIAGYIIVFVVALIGNVLVCVAVWKNHHMRTVTNYFIVNLSLADVLVTITCLPATLVVDITETWFFGQSLCKVIPYLQTVSVSVSVLTLSCIALDRWYAICHPLMFKSTAKRARNSIVIIWIVSCIIMIPQAIVMECSTVFPGLANKTTLFTVCDERWGGEIYPKMYHICFFLVTYMAPLCLMVLAYLQIFRKLWCRQIPGTSSVVQRKWKPLQPVSQPRGPGQPTKSRMSAVAAEIKQIRARRKTARMLMIVLLVFAICYLPISILNVLKRVFGMFAHTEDRETVYAWFTFSHWLVYANSAANPIIYNFL",
+      "length": 315,
+      "msa_relpath": "msas/ax2_gpcr_046.a3m.gz",
+      "msa_sha256": "41d53aba67e147642984dc94d895e6c61eda5b56cf9600a57d6d98b3eb201f3a",
+      "msa_depth": 10921,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7L1V_R",
+      "gt_alt_ref_id": "5WQC_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_046_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_046_inactive.cif",
+      "gt_target_sha256": "52b10b682bf969f515cfcca73f51bdd6e6ee2efbffcbf0506054b89bad8f0003",
+      "gt_alt_sha256": "50473ade08159a72081d217ed10478b398242f3d57ee10c5d4b83865d1d07258",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_046_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_046_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          273
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          197,
+          236
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          273
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          199,
+          236
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3837,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_047",
+      "family": "gpcr",
+      "test_case": "PD2R2",
+      "chain_id": "A",
+      "sequence": "DHAAVLLHGLASLLGLVENGVILFVVGCRMRQTVVTTWVLHLALSDLLASASLPFFTYFLAVGHSWELGTTFCKLHSSIFFLNMFASGFLLSAISLDRCLQVVRPVWAQNHRTVAAAHKVCLVLWALAVLNTVPYFVFRDTISRLDGRIMCYYNVLLLNPGPDRDATCNSRQVALAVSKFLLAFLVPLAIIASSHAAVSLRLQHRGRRRPGRFVRLVAAVVAAFALCWGPYHVFSLLEARAHANPGLRPLVWRGLPFVTSLAFFNSVANPVLYVLT",
+      "length": 276,
+      "msa_relpath": "msas/ax2_gpcr_047.a3m.gz",
+      "msa_sha256": "d7bff520cdd5f954b8edc1e63844598004c3f79ed3bfc16b8b8dc5e5852d434b",
+      "msa_depth": 6616,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "8XXV_A",
+      "gt_alt_ref_id": "7M8W_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_047_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_047_inactive.cif",
+      "gt_target_sha256": "c239fbc8af25ed04973abc7aa29455a2499ad6dca20e6af36c7ad48fa211322a",
+      "gt_alt_sha256": "6808c0fdecde486c23ddbc770305e6f86ba3ccef4a9e3cb5aab9ca9b79bf4f6e",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_047_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_047_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          266
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          199,
+          231
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          272
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          205,
+          237
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3601,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_048",
+      "family": "gpcr",
+      "test_case": "S1PR5",
+      "chain_id": "A",
+      "sequence": "RADAVVCLAVCAFIVLENLAVLLVLGRHPRFHAPMFLLLGSLTLSDLLAGAAYAANILLSGPLTLKLSPALWFAREGGVFVALTASVLSLLAIALERSLTMARRGPAPVSSRGRTLAMAAAAWGVSLLLGLLPALGWNCLGRLDACSTVLPLYAKAYVLFCVLAFVGILAAICALYARIYCQVRANARRLPARPGTAGTTSTRARRKPRSLALLRTLSVVLLAFVACWGPLFLLLLLDVACPARTCPVLLQADPFLGLAMANSLLNPIIYTLT",
+      "length": 273,
+      "msa_relpath": "msas/ax2_gpcr_048.a3m.gz",
+      "msa_sha256": "cb7f6f5370991c9965a15ffcf585d1c3e8f264cd0a89962dc2a200185dd6da93",
+      "msa_depth": 4251,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7EW1_A",
+      "gt_alt_ref_id": "7YXA_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_048_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_048_inactive.cif",
+      "gt_target_sha256": "8c82b4b012b7c6297b84096a9f4b1647a6075fd2ca2f85a407add22bfc325c25",
+      "gt_alt_sha256": "8387a31e54b4bfaddab6665e4002143ce1eadd55ab016d320d8d3b18f7a18322",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_048_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_048_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          254
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          186,
+          222
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          242
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          177,
+          210
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3428,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_049",
+      "family": "gpcr",
+      "test_case": "SMO",
+      "chain_id": "A",
+      "sequence": "TEAEHQDMHSYIAAFGAVTGLCTLFTLATFVADWRNSNRYPAVILFYVNACFFVGSIGWLAQFMDGARREIVCRADGTMRLGEPTSNETLSCVIIFVIVYYALMAGVVWFVVLTYAWHTSFKALGTTYQPLSGKTSYFHLLTWSLPFVLTVAILAVAQVDGDSVSGICFVGYKNYRYRAGFVLAPIGLVLIVGGYFLIRGVMTLFSIKSNHPGLLSEKAASKINETMLRLGIFGFLAFGFVLITFSCHFYDFFNQAEWERSFRDYVLCQANVTIGLPTKQPIPDCEIKNRPSLLVEKINLFAMFGTGIAMSTWVW",
+      "length": 315,
+      "msa_relpath": "msas/ax2_gpcr_049.a3m.gz",
+      "msa_sha256": "629b0bfb0d5e349a126593b164ba0a124679d599a2a9bd9b8a4c1ed3d6c397a0",
+      "msa_depth": 2842,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "6XBK_R",
+      "gt_alt_ref_id": "7ZI0_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_049_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_049_inactive.cif",
+      "gt_target_sha256": "e88f7a2feaa610c1213e6c80b9780b36aefcba9cd1882c05b33cec78244caddb",
+      "gt_alt_sha256": "ea0e88b9faa055577a8d6a6772b9681e0b9b384ae0e878b205898ecd84534932",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_049_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_049_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          307
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          215,
+          274
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          302
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          206,
+          261
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.1206,
+      "is_family_centroid": false,
+      "is_class_a": false,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_050",
+      "family": "gpcr",
+      "test_case": "SSR2",
+      "chain_id": "A",
+      "sequence": "LTSNAVLTFIYFVVCIIGLCGNTLVIYVILRYAKMKTITNIYILNLAIADELFMLGLPFLAMQVALVHWPFGKAICRVVMTVDGINQFTSIFCLTVMSIDRYLAVVHPIKSAKWRRPRTAKMITMAVWGVSLLVILPIMIYAGLRSNQWGRSSCTINWPGESGAWYTGFIIYTFILGFLVPLTIICLCYLFIIIKVKSSGIRVGSSKRKKSEKKVTRMVSIVVAVFIFCWLPFYIFNVSSVSMAISPTPALKGMFDFVVVLTYANSCANPILYAFL",
+      "length": 276,
+      "msa_relpath": "msas/ax2_gpcr_050.a3m.gz",
+      "msa_sha256": "6077ba8f5e31074944247ac8b781380d28d614f7cb2a8591529af13ef034602b",
+      "msa_depth": 9491,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7T10_R",
+      "gt_alt_ref_id": "7XN9_A",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_050_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_050_inactive.cif",
+      "gt_target_sha256": "9edc9197abbd0e111e4d87724d7b0151dfa253d37677a2212e9eb5c46d6aa921",
+      "gt_alt_sha256": "68c2d7d494047be0fd5629568ea360300b0bab628bb98dafd34acc4574191cc4",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_050_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_050_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          275
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          203,
+          242
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          271
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          199,
+          238
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.4203,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": true,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    },
+    {
+      "target_id": "ax2_gpcr_051",
+      "family": "gpcr",
+      "test_case": "TSHR",
+      "chain_id": "A",
+      "sequence": "YKFLRIVVWFVSLLALLGNVFVLLILLTSHYKLNVPRFLMCNLAFADFCMGMYLLLIASVDLYTHSEYYNHAIDWQTGPGCNTAGFFTVFASELSVYTLTVITLERWYAITFAMRLDRKIRLRHACAIMVGGWVCCFLLALLPLVGISSYAKVSICLPMDTETPLALAYIVFVLTLNIVAFVIVCCCYVKIYITVRNPQYNPGDKDTKIAKRMAVLIFTDFICMAPISFYALSAILNKPLITVSNSKILLVLFYPLNSCANPFLYAIF",
+      "length": 268,
+      "msa_relpath": "msas/ax2_gpcr_051.a3m.gz",
+      "msa_sha256": "4db3996df0254f419c4f603576128883c320dbdc7c683160dbab70e519b00f52",
+      "msa_depth": 4893,
+      "target_state": "active",
+      "alt_state": "inactive",
+      "gt_target_ref_id": "7UTZ_R",
+      "gt_alt_ref_id": "7T9M_R",
+      "gt_target_relpath": "ground_truth/ax2_gpcr_051_active.cif",
+      "gt_alt_relpath": "ground_truth/ax2_gpcr_051_inactive.cif",
+      "gt_target_sha256": "807de1fe23c8049d391834ce9320435a5aee4a06bdfbc5627715c1446c8ee018",
+      "gt_alt_sha256": "9973fa347e8a478007d45ed099a093473ac962b049383d50e63c26922fb90526",
+      "gt_relpaths_by_state": {
+        "active": "ground_truth/ax2_gpcr_051_active.cif",
+        "inactive": "ground_truth/ax2_gpcr_051_inactive.cif"
+      },
+      "tgt_align_ranges": [
+        [
+          0,
+          260
+        ]
+      ],
+      "tgt_metric_ranges": [
+        [
+          197,
+          229
+        ]
+      ],
+      "alt_align_ranges": [
+        [
+          0,
+          264
+        ]
+      ],
+      "alt_metric_ranges": [
+        [
+          197,
+          233
+        ]
+      ],
+      "metric_region": "TM6",
+      "rmsd_cutoff_A": 2.0,
+      "mean_family_seq_similarity": 0.3685,
+      "is_family_centroid": false,
+      "is_class_a": true,
+      "is_oprk_overlap": false,
+      "prompts_by_state": {
+        "active": "Adopt the active GPCR conformation.",
+        "inactive": "Adopt the inactive GPCR conformation."
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+name: talkfold-esmfold2
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - numpy>=1.24
+  - scipy>=1.10
+  - biotite>=0.40
+  - pyyaml>=6.0
+  - pytest>=7.4
+  - pip:
+      - torch>=2.2
+      - pillow>=10.0
+      - einops>=0.7
+      - omegaconf>=2.3
+      - hydra-core>=1.3
+      - safetensors>=0.4
+      - huggingface_hub>=0.24
+      - transformers>=4.45
+      - tqdm>=4.66
+      # Upstream ESM / ESMFold2 package (install from official source) and set:
+      # - TALKFOLD_ESMFOLD2_CKPT, TALKFOLD_ESMC_CKPT

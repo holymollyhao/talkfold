@@ -1,0 +1,176 @@
+{
+  "name": "gpcr_nshot_examples_v1",
+  "description": "Nested 1/3/5-shot anonymized active-state GPCR exemplar pool for N-shot prompting on the ConforNets GPCR excl_centroid benchmark (n=50). Example 01 is the ConforNets family centroid (OPRK 8FEG_B); examples 02-05 are external cryo-EM active GPCRs strictly disjoint from all 50 test receptors. CIF headers are stripped of all PDB/gene/UniProt/chain metadata.",
+  "shot_sets": {
+    "0": [],
+    "1": [
+      "example_01"
+    ],
+    "3": [
+      "example_01",
+      "example_02",
+      "example_03"
+    ],
+    "5": [
+      "example_01",
+      "example_02",
+      "example_03",
+      "example_04",
+      "example_05"
+    ]
+  },
+  "test_set_n": 50,
+  "test_set_excluded_centroid": "ax2_gpcr_044",
+  "exemplars": [
+    {
+      "shot_index": 1,
+      "example_id": "example_01",
+      "cif_relpath": "exemplars/example_01.cif",
+      "sha256": "44b35ad2b9103edde20ed12b97a2888b9c5ce3771b35b04ee0a756f286abcc7a",
+      "gene": "OPRK",
+      "uniprot": "P41145",
+      "gpcr_class": "Class A (opioid/peptide, Gi-coupled; ConforNets centroid)",
+      "pdb_id": "8FEG",
+      "source_chain_id": "B",
+      "n_residues": 271,
+      "orig_resid_range": [
+        57,
+        333
+      ],
+      "sequence": "AIPVIITAVYSVVFVVGLVGNSLVMFVIIRYTKMKTATNIYIFNLALADALVTTTMPFQSTVYLMNSWPFGDVLCKIVLSIDYYNMFTSIFTLTMMSVDRYIAVCHPVKALDFRTPLKAKIINICIWLLSSSVGISAIVLGGTKVRDVIECSLQFPDSWWDLFMKICVFIFAFVIPVLIIIVCYTLMILRLKSVRLLSGSREKDRNLRRITRLVLVVVAVFVVCWTPIHIFILVEALGSTSHSTAALSSYYFCIALGYTNSCLNPILYAFL",
+      "geom_audit": {
+        "n_ca": 271,
+        "n_atoms": 2076,
+        "rg_A": 20.4,
+        "n_chain_breaks_gt4p5A": 2,
+        "max_ca_step_A": 6.01
+      },
+      "test50_leak_audit": {
+        "max_seq_id_to_test50": 0.7048,
+        "most_similar_test50_tid": "ax2_gpcr_004",
+        "most_similar_test50_name": "OPRM",
+        "mean_seq_id_to_test50": 0.2933
+      }
+    },
+    {
+      "shot_index": 2,
+      "example_id": "example_02",
+      "cif_relpath": "exemplars/example_02.cif",
+      "sha256": "cce5eadb84208deffebee0daa6acd7df1e6d656fb789375ef81bf5d6c7639ba6",
+      "gene": "MC4R",
+      "uniprot": "P32245",
+      "gpcr_class": "Class A (melanocortin, Gs-coupled)",
+      "pdb_id": "7PIU",
+      "source_chain_id": "R",
+      "n_residues": 259,
+      "orig_resid_range": [
+        40,
+        316
+      ],
+      "sequence": "CYEQLFVSPEVFVTLGVISLLENILVIVAIAKNKNLHSPMYFFICSLAVADMLVSVSNGSETIVITLLFTVNIDNVIDSVICSSLLASICSLLSIAVDRYFTIFYALQYHNIMTVKRVGIIISCIWAACTVSGILFIIYSDSSAVIICLITMFFTMLALMASLYVHMFLMARLHIKRIAVLPNMKGAITLTILIGVFVVCWAPFFLHLIFYISCPQNPYCVCFMSHFNLYLILIMCNSIIDPLIYALRSQELRKTFKEI",
+      "geom_audit": {
+        "n_ca": 259,
+        "n_atoms": 1988,
+        "rg_A": 19.86,
+        "n_chain_breaks_gt4p5A": 2,
+        "max_ca_step_A": 18.12
+      },
+      "test50_leak_audit": {
+        "max_seq_id_to_test50": 0.3166,
+        "most_similar_test50_tid": "ax2_gpcr_010",
+        "most_similar_test50_name": "AA2AR",
+        "mean_seq_id_to_test50": 0.253
+      }
+    },
+    {
+      "shot_index": 3,
+      "example_id": "example_03",
+      "cif_relpath": "exemplars/example_03.cif",
+      "sha256": "80dd94341349ab4fe672b7c7a49c2b57dee0482329aac609b7e3c3f862ad77d8",
+      "gene": "C5AR1",
+      "uniprot": "P21730",
+      "gpcr_class": "Class A (complement/peptide, Gi-coupled)",
+      "pdb_id": "7Y65",
+      "source_chain_id": "D",
+      "n_residues": 283,
+      "orig_resid_range": [
+        32,
+        314
+      ],
+      "sequence": "TLRVPDILALVIFAVVFLVGVLGNALVVWVTAFEAKRTINAIWFLNLAVADFLSCLALPILFTSIVQHHHWPFGGAACSILPSLILLNMYASILLLATISADRFLLVFKPIWCQNFRGAGLAWIACAVAWGLALLLTIPSFLYRVVREEYFPPKVLCGVDYSHDKRRERAVAIVRLVLGFLWPLLTLTICYTFILLRTWSRRATRSTKTLKVVVAVVASFFIFWLPYQVTGIMMSFLEPSSPTFLLLKKLDSLCVSFAYINCCINPIIYVVAGQGFQGRLRKS",
+      "geom_audit": {
+        "n_ca": 283,
+        "n_atoms": 2246,
+        "rg_A": 20.9,
+        "n_chain_breaks_gt4p5A": 0,
+        "max_ca_step_A": 3.86
+      },
+      "test50_leak_audit": {
+        "max_seq_id_to_test50": 0.3333,
+        "most_similar_test50_tid": "ax2_gpcr_050",
+        "most_similar_test50_name": "SSR2",
+        "mean_seq_id_to_test50": 0.2581
+      }
+    },
+    {
+      "shot_index": 4,
+      "example_id": "example_04",
+      "cif_relpath": "exemplars/example_04.cif",
+      "sha256": "e9636619843b232513a0e52975715b385f5cc884910aa7691eec902d10ab211f",
+      "gene": "CRHR1",
+      "uniprot": "P34998",
+      "gpcr_class": "Class B1 (secretin-like, Gs-coupled)",
+      "pdb_id": "6PB0",
+      "source_chain_id": "R",
+      "n_residues": 281,
+      "orig_resid_range": [
+        106,
+        386
+      ],
+      "sequence": "LNEEKKSKVHYHVAVIINYLGHCISLVALLVAFVLFLRLRSIRCLRNIIHWNLISAFILRNATWFVVQLTMSPEVHQSNVGWCRLVTAAYNYFHVTNFFWMFGEGCYLHTAIVLTYSTDRLRKWMFICIGWGVPFPIIVAWAIGKLYYDNEKCWFGKRPGVYTDYIYQGPMILVLLINFIFLFNIVRILMTKLRASTTSETIQYRKAVKATLVLLPLLGITYMLFFVNPGEDEVSRVVFIYFNSFLESFQGFFVSVFYCFLNSEVRSAIRKRWHRWQDKHS",
+      "geom_audit": {
+        "n_ca": 281,
+        "n_atoms": 2349,
+        "rg_A": 21.55,
+        "n_chain_breaks_gt4p5A": 0,
+        "max_ca_step_A": 3.88
+      },
+      "test50_leak_audit": {
+        "max_seq_id_to_test50": 0.3682,
+        "most_similar_test50_tid": "ax2_gpcr_019",
+        "most_similar_test50_name": "CALRL",
+        "mean_seq_id_to_test50": 0.2121
+      }
+    },
+    {
+      "shot_index": 5,
+      "example_id": "example_05",
+      "cif_relpath": "exemplars/example_05.cif",
+      "sha256": "ea5dd2360f4284c529014ff0eab2364093cbc3389e0cc50010602dfa7d1cdbbb",
+      "gene": "ADGRG3",
+      "uniprot": "Q86Y34",
+      "gpcr_class": "Class B2 (adhesion, Go-coupled)",
+      "pdb_id": "7D77",
+      "source_chain_id": "R",
+      "n_residues": 265,
+      "orig_resid_range": [
+        263,
+        527
+      ],
+      "sequence": "STVHILTRISQAGCGVSMIFLAFTIILYAFLRLSRERFKSEDAPKIHVALGGSLFLLNLAFLVNVGSGSKGSDAACWARGAVFHYFLLCAFTWMGLEAFHLYLLAVRVFNTYFGHYFLKLSLVGWGLPALMVIGTGSANSYGLYTIRDRENRTSLELCWFREGTTMYALYITVHGYFLITFLFGMVVLALVVWKIFTLSRATAVKERGKNRKKVLTLLGLSSLVGVTWGLAIFTPLGLSTVYIFALFNSLQGVFICCWFTILYLP",
+      "geom_audit": {
+        "n_ca": 265,
+        "n_atoms": 2097,
+        "rg_A": 20.35,
+        "n_chain_breaks_gt4p5A": 0,
+        "max_ca_step_A": 3.84
+      },
+      "test50_leak_audit": {
+        "max_seq_id_to_test50": 0.3333,
+        "most_similar_test50_tid": "ax2_gpcr_001",
+        "most_similar_test50_name": "AGRE5",
+        "mean_seq_id_to_test50": 0.2174
+      }
+    }
+  ]
+}
