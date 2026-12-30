@@ -38,6 +38,10 @@ dev = [
 [project.scripts]
 talkfold = "talkfold.cli:main"
 
+[project.urls]
+Homepage = "https://github.com/holymollyhao/talkfold"
+Paper = "https://arxiv.org/abs/2612.45825"
+
 [tool.setuptools]
 package-dir = {"" = "src"}
 

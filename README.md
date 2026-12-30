@@ -6,7 +6,7 @@ TalkFold steers a pretrained co-folding model toward a conformation described in
 
 ## News
 
-- arXiv preprint coming soon.
+- **2026-12-29**: Paper available on [arXiv (2612.45825)](https://arxiv.org/abs/2612.45825).
 
 ## Installation
 
@@ -45,6 +45,20 @@ Top-ranked predictions by model confidence in the same orientation and scale. TM
 ## Evaluation
 
 The [ConforNets GPCR benchmark](data/gpcr/README.md) includes paired active and inactive structures, evaluation instructions and Mol-1 results for 50 receptors.
+
+## Citation
+
+```bibtex
+@misc{kim2026talkfold,
+  title={TalkFold: Steering Pretrained Co-folding Models with Frontier Language Models},
+  author={Taewon Kim and Hyosoon Jang and Sungsoo Ahn},
+  year={2026},
+  eprint={2612.45825},
+  archivePrefix={arXiv},
+  primaryClass={q-bio.BM},
+  url={https://arxiv.org/abs/2612.45825},
+}
+```
 
 ## License
 
